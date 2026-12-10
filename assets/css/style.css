@@ -15,3 +15,718 @@
   .ambient-one{left:-180px;width:280px;height:280px;filter:blur(70px)}
   .ambient-two{right:-150px;width:260px;height:260px;top:780px;filter:blur(65px)}
 }
+/* =========================================================
+   Responsive layout fixes
+   Append this block at the END of assets/css/style.css
+   ========================================================= */
+
+/* Prevent grid/flex children from forcing the page wider */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+main,
+section,
+.section-shell,
+.project-card,
+.project-content,
+.expertise-card,
+.archive-card,
+.plugin-feature,
+.timeline,
+.hero-copy {
+  min-width: 0;
+}
+
+img,
+svg,
+video,
+iframe {
+  max-width: 100%;
+}
+
+/* Medium laptop and tablet */
+@media (max-width: 1100px) {
+  .site-header {
+    padding-inline: 24px;
+  }
+
+  .desktop-nav {
+    gap: 18px;
+  }
+
+  .header-actions {
+    gap: 9px;
+  }
+
+  .hero {
+    gap: 38px;
+    grid-template-columns: minmax(0, 1.08fr) minmax(320px, .92fr);
+  }
+
+  .about-grid {
+    gap: 42px;
+  }
+
+  .experience-grid {
+    gap: 55px;
+  }
+
+  .project-card {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  }
+
+  .project-content {
+    padding: 25px;
+  }
+}
+
+/* Tablet: stack the header navigation and project cards cleanly */
+@media (max-width: 900px) {
+  .site-header {
+    padding-inline: 22px;
+  }
+
+  .desktop-nav {
+    gap: 14px;
+    font-size: 12px;
+  }
+
+  .header-actions .button {
+    display: none;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, .85fr);
+    gap: 28px;
+    min-height: 620px;
+  }
+
+  h1 {
+    font-size: clamp(42px, 6vw, 58px);
+    overflow-wrap: anywhere;
+  }
+
+  .hero-card {
+    padding: 20px;
+  }
+
+  .hero-card-footer {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .trust-inner {
+    gap: 22px;
+  }
+
+  .tech-marquee {
+    justify-content: flex-start;
+    gap: 14px 20px;
+  }
+
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .expertise-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .expertise-card {
+    min-height: 0;
+  }
+
+  .expertise-card p {
+    min-height: 0;
+  }
+
+  .project-card {
+    grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  }
+
+  .project-visual {
+    min-height: 300px;
+  }
+
+  .project-content {
+    padding: 22px;
+  }
+
+  .project-content h3 {
+    font-size: 20px;
+    overflow-wrap: anywhere;
+  }
+
+  .commerce-ui {
+    inset-inline: 18px;
+    padding: 14px;
+  }
+
+  .commerce-tiles {
+    gap: 5px;
+  }
+
+  .commerce-tiles div {
+    padding: 9px 6px;
+  }
+
+  .commerce-tiles b {
+    font-size: 20px;
+  }
+
+  .timeline article {
+    grid-template-columns: 105px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .contact-section {
+    padding-inline: 38px;
+  }
+}
+
+/* Small tablet / large phone: switch to compact navigation */
+@media (max-width: 760px) {
+  .site-header {
+    height: 70px;
+    padding-inline: 19px;
+  }
+
+  .desktop-nav {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+    gap: 17px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .header-actions .button {
+    display: none;
+  }
+
+  .hero {
+    display: block;
+    min-height: 0;
+    padding-top: 78px;
+    padding-bottom: 85px;
+  }
+
+  .hero-copy {
+    margin-bottom: 44px;
+  }
+
+  .hero-card {
+    width: 100%;
+    max-width: 520px;
+  }
+
+  .hero-bottom {
+    bottom: 25px;
+  }
+
+  .trust-inner {
+    display: block;
+  }
+
+  .trust-inner > span {
+    display: block;
+    margin-bottom: 15px;
+  }
+
+  .tech-marquee {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .about-grid,
+  .experience-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .stats-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .stats-row > div {
+    padding-right: 10px;
+  }
+
+  .stats-row > div + div {
+    padding-left: 12px;
+  }
+
+  .stats-row strong {
+    font-size: clamp(17px, 3.5vw, 23px);
+    overflow-wrap: anywhere;
+  }
+
+  .section-heading {
+    display: block;
+  }
+
+  .section-heading > p {
+    margin-top: 15px;
+  }
+
+  .project-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-visual {
+    min-height: 260px;
+  }
+
+  .project-content {
+    padding: 23px 20px;
+  }
+
+  .timeline article {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+
+  .plugin-feature {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding: 20px;
+  }
+
+  .plugin-art {
+    min-height: 210px;
+  }
+
+  .contact-section {
+    margin-top: 85px;
+    padding: 30px 22px;
+  }
+}
+
+/* Phones */
+@media (max-width: 480px) {
+  .section-shell {
+    width: calc(100% - 32px);
+  }
+
+  .site-header {
+    padding-inline: 16px;
+  }
+
+  .brand {
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+  }
+
+  .hero {
+    padding-top: 62px;
+    padding-bottom: 78px;
+  }
+
+  h1 {
+    font-size: clamp(37px, 10vw, 46px);
+    letter-spacing: -1.5px;
+  }
+
+  h2 {
+    font-size: clamp(30px, 8vw, 39px);
+    letter-spacing: -1.2px;
+  }
+
+  .hero-description {
+    font-size: 13px;
+  }
+
+  .hero-actions {
+    gap: 9px;
+  }
+
+  .hero-actions .button {
+    padding: 11px 13px;
+    font-size: 11px;
+  }
+
+  .hero-meta {
+    gap: 7px;
+    flex-wrap: wrap;
+    font-size: 8px;
+    line-height: 1.8;
+  }
+
+  .hero-card {
+    padding: 17px;
+  }
+
+  .focus-list > div {
+    grid-template-columns: 26px minmax(0, 1fr) 14px;
+    gap: 8px;
+    padding: 16px 0;
+  }
+
+  .focus-list b {
+    font-size: 12px;
+  }
+
+  .focus-list small {
+    font-size: 10px;
+  }
+
+  .hero-card-footer {
+    font-size: 7px;
+  }
+
+  .tech-marquee {
+    gap: 12px 16px;
+  }
+
+  .tech-marquee b {
+    font-size: 9px;
+  }
+
+  .section-block {
+    padding-top: 70px;
+  }
+
+  .section-label {
+    margin-bottom: 25px;
+  }
+
+  .stats-row {
+    margin-top: 32px;
+  }
+
+  .stats-row > div {
+    padding-block: 18px;
+  }
+
+  .stats-row strong {
+    font-size: 17px;
+    line-height: 1.25;
+  }
+
+  .stats-row small {
+    font-size: 8px;
+    line-height: 1.4;
+  }
+
+  .expertise-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .expertise-card {
+    padding: 16px 11px;
+  }
+
+  .expertise-card h3 {
+    font-size: 13px;
+    letter-spacing: -.3px;
+  }
+
+  .expertise-card p {
+    font-size: 10px;
+    line-height: 1.6;
+  }
+
+  .tags {
+    gap: 4px;
+  }
+
+  .tags span,
+  .project-tags span {
+    font-size: 8px;
+    padding: 4px 5px;
+    overflow-wrap: anywhere;
+  }
+
+  .work-heading {
+    margin-bottom: 30px;
+  }
+
+  .project-visual {
+    min-height: 230px;
+    padding: 17px;
+  }
+
+  .clinical-ui {
+    inset: 72px 20px 22px;
+    padding: 14px;
+  }
+
+  .ui-big {
+    font-size: 44px;
+    margin-top: 20px;
+  }
+
+  .ui-top,
+  .ui-bottom {
+    font-size: 7px;
+    gap: 8px;
+  }
+
+  .commerce-ui {
+    inset: 72px 15px 24px;
+    padding: 13px;
+  }
+
+  .commerce-head {
+    gap: 8px;
+    font-size: 8px;
+  }
+
+  .commerce-head span + span {
+    font-size: 6px;
+    text-align: right;
+  }
+
+  .commerce-tiles {
+    margin-top: 28px;
+    gap: 5px;
+  }
+
+  .commerce-tiles div {
+    padding: 8px 5px;
+  }
+
+  .commerce-tiles b {
+    font-size: 18px;
+  }
+
+  .commerce-tiles span {
+    font-size: 7px;
+  }
+
+  .commerce-caption {
+    font-size: 6px;
+    letter-spacing: .5px;
+  }
+
+  .solar-ui {
+    inset: 72px 20px 22px;
+  }
+
+  .project-content {
+    padding: 20px 16px;
+  }
+
+  .project-top {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .project-type {
+    font-size: 8px;
+    letter-spacing: .8px;
+  }
+
+  .project-count {
+    flex: 0 0 auto;
+  }
+
+  .project-content h3 {
+    font-size: 20px;
+    line-height: 1.25;
+  }
+
+  .project-content > p {
+    font-size: 12px;
+  }
+
+  .project-content ul {
+    font-size: 10px;
+    padding-left: 15px;
+  }
+
+  .project-tags {
+    gap: 5px;
+  }
+
+  .archive-heading {
+    display: block;
+    margin-top: 42px;
+  }
+
+  .archive-heading h3 {
+    font-size: 22px;
+  }
+
+  .archive-heading > p {
+    margin-top: 10px;
+  }
+
+  .archive-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .archive-card {
+    min-height: 0;
+    padding: 18px;
+  }
+
+  .plugin-feature {
+    padding: 16px;
+  }
+
+  .plugin-copy h3 {
+    font-size: 22px;
+  }
+
+  .plugin-actions {
+    gap: 12px;
+  }
+
+  .plugin-actions .button {
+    font-size: 11px;
+    padding: 11px 13px;
+  }
+
+  .timeline {
+    padding-left: 20px;
+  }
+
+  .timeline article {
+    padding-bottom: 25px;
+  }
+
+  .timeline article::before {
+    left: -25px;
+  }
+
+  .timeline-date {
+    font-size: 8px;
+  }
+
+  .timeline h3 {
+    font-size: 15px;
+  }
+
+  .timeline article p,
+  .timeline article li {
+    font-size: 11px;
+  }
+
+  .contact-section {
+    margin-top: 70px;
+    margin-bottom: 38px;
+    padding: 25px 17px;
+  }
+
+  .contact-section .section-label {
+    margin-bottom: 28px;
+  }
+
+  .contact-content h2 {
+    font-size: clamp(31px, 8.5vw, 38px);
+  }
+
+  .contact-content > p:not(.eyebrow) {
+    font-size: 12px;
+  }
+
+  .contact-actions {
+    gap: 8px;
+  }
+
+  .contact-actions .button {
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+
+  .email-copy {
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 8px;
+  }
+
+  .site-footer {
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 22px;
+  }
+
+  .site-footer > span {
+    order: 3;
+    width: 100%;
+  }
+
+  .site-footer > a:last-child {
+    font-size: 8px;
+  }
+
+  /* Keep decorative glows from extending the mobile canvas */
+  .ambient-one {
+    left: -180px;
+    width: 260px;
+    height: 260px;
+    filter: blur(65px);
+  }
+
+  .ambient-two {
+    right: -150px;
+    width: 240px;
+    height: 240px;
+    top: 780px;
+    filter: blur(60px);
+  }
+}
+
+/* Very narrow phones */
+@media (max-width: 360px) {
+  .section-shell {
+    width: calc(100% - 26px);
+  }
+
+  .brand {
+    font-size: 11px;
+  }
+
+  .hero-actions .button {
+    gap: 8px;
+    padding-inline: 10px;
+    font-size: 10px;
+  }
+
+  .expertise-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .expertise-card {
+    min-height: 0;
+  }
+
+  .stats-row strong {
+    font-size: 15px;
+  }
+
+  .project-visual {
+    min-height: 210px;
+  }
+
+  .commerce-head span + span {
+    max-width: 90px;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
